@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BUYON.UZ – rasmli variantlar</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f7f5f2;--tx:#1d1b18;--mut:#78726a;--pri:#1d1b18;--acc:#e4572e;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--tx:#f2efe9;--mut:#a29b90;--pri:#f2efe9;--card:#1c1c1c}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#111;z-index:30}
+.pick{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#111;color:#fff;padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;font-size:14px}
+.pick button{border:0;border-radius:20px;padding:8px 14px;font-weight:600;cursor:pointer;background:#333;color:#fff}
+.pick button.on{background:#fff;color:#111}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-size:24px;font-weight:800;letter-spacing:1px}.logo b{color:var(--acc)}
+.tag{color:var(--mut);font-size:13px}
+.note{background:var(--card);border:1px dashed var(--mut);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--mut);margin-bottom:14px}
+.img{position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:72px;background-size:cover;background-position:center}
+.img .ov{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:14px;line-height:1.3;text-align:left}
+.ov b{display:block;font-size:17px}
+.chk{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px}
+.btnw{display:inline-block;margin-top:6px;background:#fff;color:#111;font-weight:700;font-size:12px;padding:6px 12px;border-radius:20px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 0}
+/* V1 galereya (masonry) */
+.g{column-count:2;column-gap:12px}
+.g .img{break-inside:avoid;margin-bottom:12px;border-radius:14px}
+@media(min-width:760px){.g{column-count:3}}
+.hero,.big{display:none}
+/* V2 katta rasm */
+body.v2 .g{column-count:1;column-gap:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body.v2 .g .img{margin:0;border-radius:0;height:auto!important;aspect-ratio:1/1}
+body.v2 .big{display:flex;height:min(70vh,520px);margin:0 -14px 14px;font-size:150px;border-radius:0}
+body.v2 .big .ov{padding:60px 20px 20px;font-size:16px}
+body.v2 .big .ov b{font-size:26px}
+@media(min-width:760px){body.v2 .g{grid-template-columns:repeat(4,1fr)}}
+/* V3 instagram */
+body.v3{--acc:#7a3cff}
+body.v3 .g{column-count:1;column-gap:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+body.v3 .g .img{margin:0;border-radius:0;height:auto!important;aspect-ratio:1/1;font-size:54px}
+body.v3 .ov{padding:20px 6px 6px;font-size:11px}
+body.v3 .ov b{font-size:12px}
+body.v3 .btnw,body.v3 .chk{display:none}
+body.v3 .hero{display:flex;align-items:center;gap:14px;padding:6px 0 16px}
+body.v3 .ava{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#7a3cff,#ff7a1a);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+body.v3 .hero p{margin:2px 0;font-size:14px;color:var(--mut)}
+body.v3 .hero b{font-size:18px}
+</style>
+</head>
+<body class="v1">
+<div class="pick"><span>Variant:</span>
+<button data-v="v1" class="on">4 · Galereya</button>
+<button data-v="v2">5 · Katta rasm</button>
+<button data-v="v3">6 · Lenta (Instagram)</button></div>
+<div class="wrap">
+<nav><div class="logo">BUYON<b>.UZ</b></div><div class="tag">✔ O‘zimiz tekshirib ko‘ramiz</div></nav>
+<div class="hero"><div class="ava">B</div><div><b>buyon.uz</b><p>Tekshirilgan mahsulotlar tavsiyasi</p><p>✔ Har biri shaxsan sinalgan</p></div></div>
+<div class="note">Rasmni bosib, o‘zingizning haqiqiy rasmingizni tanlang. U shu yerda ko‘rinishini sinab ko‘rasiz (saqlanmaydi).</div>
+<div class="img big" id="big"></div>
+<div class="g" id="g"></div>
+</div>
+<input type="file" accept="image/*" id="f" hidden>
+<footer>© BUYON.UZ · Namuna dizayn</footer>
+<script>
+var P=[["📱","iPhone 13, 128GB","4 500 000","#ff9966,#ff5e62",260],["🛋️","Divan, 3 o‘rinli","3 200 000","#36d1dc,#5b86e5",190],["💻","Noutbuk Lenovo","6 800 000","#667db6,#0082c8",220],["🚲","Velosiped 26\"","1 400 000","#56ab2f,#a8e063",170],["📺","Televizor 55\"","5 100 000","#614385,#516395",240],["👟","Krossovka Nike","650 000","#f7971e,#ffd200",180],["🧸","Bolalar aravachasi","900 000","#ee9ca7,#ffdde1",230],["⌚","Smart soat","1 100 000","#232526,#414345",190],["🎧","Quloqchin","480 000","#cb2d3e,#ef473a",210]];
+function tile(p,i,h){return '<div class="img" data-i="'+i+'" style="background-image:linear-gradient(135deg,'+p[3]+');'+(h?'height:'+p[4]+'px':'')+'"><span class="chk">✔ Tekshirilgan</span>'+p[0]+'<div class="ov"><b>'+p[2]+' so‘m</b>'+p[1]+'<br><span class="btnw">Savol berish</span></div></div>'}
+document.getElementById('g').innerHTML=P.map(function(p,i){return tile(p,i,true)}).join('');
+var b=document.getElementById('big');b.dataset.i=0;b.style.backgroundImage='linear-gradient(135deg,'+P[0][3]+')';
+b.innerHTML='<span class="chk">✔ Tekshirilgan</span>'+P[0][0]+'<div class="ov"><b>'+P[0][2]+' so‘m</b>'+P[0][1]+' · bugun tavsiyamiz<br><span class="btnw">Savol berish</span></div>';
+var f=document.getElementById('f'),tgt=null;
+document.addEventListener('click',function(e){var t=e.target.closest('.img');if(t&&!e.target.closest('.btnw')){tgt=t;f.click()}});
+f.onchange=function(){if(f.files[0]&&tgt){var u=URL.createObjectURL(f.files[0]);tgt.style.backgroundImage='url('+u+')';tgt.firstChild.nextSibling&&0;
+var n=tgt.childNodes;for(var i=0;i<n.length;i++){if(n[i].nodeType===3)n[i].textContent=''}}f.value=''};
+document.querySelectorAll('.pick button').forEach(function(x){x.onclick=function(){document.body.className=x.dataset.v;document.querySelectorAll('.pick button').forEach(function(y){y.classList.toggle('on',y===x)});window.scrollTo(0,0)}});
+</script>
+</body>
+</html>
